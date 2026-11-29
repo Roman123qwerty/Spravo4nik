@@ -1,0 +1,20 @@
+{
+  "name": "Справочник",
+  "short_name": "Справочник",
+  "description": "Справочник ЧПУ: подпрограммы, коды, геометрия",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "orientation": "portrait",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
