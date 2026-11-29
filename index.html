@@ -1,1 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Справочник</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="app-title">Справочник</h1>
+    <button id="btn-settings" class="icon-btn" aria-label="Настройки и данные">⚙</button>
+  </header>
 
+  <main id="view" class="app-main"></main>
+
+  <nav class="tab-bar">
+    <button class="tab-btn" data-tab="g65">G65/G66</button>
+    <button class="tab-btn" data-tab="mcodes">М-коды</button>
+    <button class="tab-btn" data-tab="gcodes">G-коды</button>
+    <button class="tab-btn" data-tab="geometry">Геометрия</button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
