@@ -1,4 +1,4 @@
-const CACHE = 'spravochnik-v1';
+const CACHE = 'spravochnik-v2';
 const ASSETS = [
   './',
   './index.html',
