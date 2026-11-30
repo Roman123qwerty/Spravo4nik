@@ -1,21 +1,29 @@
 {
+  "id": "/spravochnik/",
   "name": "Справочник",
   "short_name": "Справочник",
   "description": "Справочник ЧПУ: подпрограммы, коды, геометрия",
-  "start_url": "./spravochnik/",
-  "scope": "./soravochnik/",
+  "start_url": "/spravochnik/",
+  "scope": "/spravochnik/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#111827",
   "theme_color": "#111827",
   "orientation": "portrait",
   "lang": "ru",
-  "id": "/spravochnik/",
+  "dir": "ltr",
   "icons": [
     {
-      "src": "icons/icon.svg",
+      "src": "/spravochnik/icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "/spravochnik/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }
