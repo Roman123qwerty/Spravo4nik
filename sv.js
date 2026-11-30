@@ -1,4 +1,4 @@
-const CACHE = 'spravochnik-v2';
+const CACHE = 'spravochnik-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -6,8 +6,10 @@ const ASSETS = [
   './app.js',
   './db.js',
   './utils.js',
-  './manifest.json',
+  './manifest.webmanifest',
   './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
   './tabs/geometry.js',
   './tabs/g65.js',
   './tabs/mcodes.js',
