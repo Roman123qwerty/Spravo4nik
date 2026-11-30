@@ -2,13 +2,14 @@
   "name": "Справочник",
   "short_name": "Справочник",
   "description": "Справочник ЧПУ: подпрограммы, коды, геометрия",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "./spravochnik/",
+  "scope": "./soravochnik/",
   "display": "standalone",
   "background_color": "#111827",
   "theme_color": "#111827",
   "orientation": "portrait",
   "lang": "ru",
+  "id": "/spravochnik/",
   "icons": [
     {
       "src": "icons/icon.svg",
