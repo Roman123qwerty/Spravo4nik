@@ -110,6 +110,7 @@ input, textarea, select {
   font-family: inherit;
   -webkit-appearance: none;
   appearance: none;
+  margin-bottom: 12px;
 }
 
 input:focus, textarea:focus, select:focus {
@@ -119,7 +120,7 @@ input:focus, textarea:focus, select:focus {
 
 textarea {
   resize: vertical;
-  min-height: 90px;
+  min-height: 120px;
 }
 
 .btn {
@@ -132,123 +133,19 @@ textarea {
   font-family: inherit;
   color: var(--text);
   background: var(--surface-2);
+  text-align: center;
+  display: inline-block;
 }
 
 .btn.primary { background: var(--primary); color: #fff; }
 .btn.primary:active { background: var(--primary-hover); }
 .btn.danger { background: var(--danger); color: #fff; }
 .btn:active { opacity: 0.85; }
+.btn.full { width: 100%; display: block; margin-bottom: 12px; }
+.btn-group { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.btn-group .btn { flex: 1; }
 
-/* Геометрия */
-
-.geometry .triangle-wrap {
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: 12px;
-  margin-bottom: 16px;
-}
-
-.triangle {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.triangle .label {
-  fill: var(--text);
-  font-size: 22px;
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-weight: bold;
-}
-
-.fields {
-  display: grid;
-  gap: 12px;
-}
-
-.fields label {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  align-items: center;
-  gap: 12px;
-}
-
-.fields label > span {
-  font-weight: 600;
-  font-size: 20px;
-  color: var(--text-muted);
-  font-style: italic;
-  font-family: Georgia, serif;
-  text-align: center;
-}
-
-.actions {
-  display: flex;
-  gap: 8px;
-  margin: 16px 0;
-}
-
-.actions .btn { flex: 1; }
-
-.result {
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: 16px;
-}
-
-.result .error {
-  color: var(--danger);
-  padding: 8px 0;
-}
-
-.result h3 {
-  margin: 0 0 12px;
-  font-size: 16px;
-}
-
-.result h4 {
-  margin: 16px 0 8px;
-  font-size: 13px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.result .values {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.result .value-row {
-  padding: 10px 12px;
-  background: var(--surface-2);
-  border-radius: 8px;
-  display: flex;
-  justify-content: space-between;
-  font-family: 'Menlo', 'Consolas', monospace;
-  font-size: 14px;
-}
-
-.result .value-row .key { color: var(--text-muted); }
-
-.result .formula {
-  padding: 8px 0;
-  font-family: 'Menlo', 'Consolas', monospace;
-  font-size: 13px;
-  color: var(--text-muted);
-  border-bottom: 1px dashed var(--border);
-  word-break: break-word;
-}
-
-.result .formula:last-child { border-bottom: none; }
-
-.result .result-value {
-  color: var(--primary);
-  font-weight: 600;
-}
-
+/* Заглушка */
 .placeholder {
   background: var(--surface);
   border-radius: var(--radius);
@@ -256,9 +153,97 @@ textarea {
   text-align: center;
   color: var(--text-muted);
 }
+.placeholder h2 { margin: 0 0 8px; color: var(--text); font-size: 18px; }
 
-.placeholder h2 {
-  margin: 0 0 8px;
+/* Подтабы (DS300, DS600...) */
+.sub-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  padding-bottom: 4px;
+}
+.sub-tabs::-webkit-scrollbar { display: none; }
+.sub-tab-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sub-tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Списки */
+.list-item {
+  display: block;
+  background: var(--surface);
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  text-decoration: none;
+  color: var(--primary);
+  font-size: 16px;
+  word-wrap: break-word;
+  border: 1px solid transparent;
+}
+.list-item:active {
+  background: var(--surface-2);
+}
+.list-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 24px;
+  font-style: italic;
+}
+
+/* Карточка просмотра */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.card h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  word-wrap: break-word;
+}
+.card .description {
+  white-space: pre-wrap;
+  line-height: 1.5;
+  margin-bottom: 24px;
   color: var(--text);
-  font-size: 18px;
-    }
+}
+
+/* Геометрия */
+.geometry .triangle-wrap {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+.triangle { width: 100%; height: auto; display: block; }
+.triangle .label { fill: var(--text); font-size: 22px; font-family: Georgia, serif; font-style: italic; font-weight: bold; }
+.fields { display: grid; gap: 12px; }
+.fields label { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 12px; margin-bottom: 0; }
+.fields label > span { font-weight: 600; font-size: 20px; color: var(--text-muted); font-style: italic; font-family: Georgia, serif; text-align: center; }
+.fields input { margin-bottom: 0; }
+.actions { display: flex; gap: 8px; margin: 16px 0; }
+.actions .btn { flex: 1; }
+.result { background: var(--surface); border-radius: var(--radius); padding: 16px; }
+.result .error { color: var(--danger); padding: 8px 0; }
+.result h3 { margin: 0 0 12px; font-size: 16px; }
+.result h4 { margin: 16px 0 8px; font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.result .values { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.result .value-row { padding: 10px 12px; background: var(--surface-2); border-radius: 8px; display: flex; justify-content: space-between; font-family: 'Menlo', 'Consolas', monospace; font-size: 14px; }
+.result .value-row .key { color: var(--text-muted); }
+.result .formula { padding: 8px 0; font-family: 'Menlo', 'Consolas', monospace; font-size: 13px; color: var(--text-muted); border-bottom: 1px dashed var(--border); word-break: break-word; }
+.result .formula:last-child { border-bottom: none; }
+.result .result-value { color: var(--primary); font-weight: 600; }
