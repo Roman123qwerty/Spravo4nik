@@ -1,5 +1,6 @@
 export function fmt(n, digits = 4) {
   if (n == null || !isFinite(n)) return '';
+  // Округляем, затем приводим к числу, чтобы убрать лишние нули и точку
   return String(Number(n.toFixed(digits)));
 }
 
