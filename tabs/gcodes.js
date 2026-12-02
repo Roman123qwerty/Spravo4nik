@@ -14,7 +14,7 @@ export async function renderGcodes(container) {
         <button class="btn primary full" id="btn-add">+ Добавить запись</button>
         <div class="list-container">
           ${items.length === 0 ? '<div class="list-empty">Нет записей</div>' : ''}
-          ${items.map(item => `<a href="#" class="list-item" data-id="${item.id}">${escapeHtml(item.name)}</a>`).join('')}
+          ${items.map(item => `<a href="#" class="list-item" data-id="${item.id}"><span>${escapeHtml(item.name)}</span></a>`).join('')}
         </div>
       `;
 
