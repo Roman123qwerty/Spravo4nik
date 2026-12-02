@@ -22,7 +22,7 @@ export async function renderMcodes(container) {
         <button class="btn primary full" id="btn-add">+ Добавить запись</button>
         <div class="list-container">
           ${items.length === 0 ? '<div class="list-empty">Нет записей</div>' : ''}
-          ${items.map(item => `<a href="#" class="list-item" data-id="${item.id}">${escapeHtml(item.name)}</a>`).join('')}
+          ${items.map(item => `<a href="#" class="list-item" data-id="${item.id}"><span>${escapeHtml(item.name)}</span></a>`).join('')}
         </div>
       `;
 
@@ -49,7 +49,7 @@ export async function renderMcodes(container) {
           <div style="margin-top: 20px; font-size: 14px; color: var(--text-muted);">Скопировать в другой раздел:</div>
           <div class="btn-group" style="margin-top: 8px;">
             ${SECTIONS.filter(s => s !== currentItem.section).map(s => 
-              `<button class="btn" data-copy="${s}" style="font-size: 13px; padding: 8px;">${s.toUpperCase()}</button>`
+              `<button class="btn" data-copy="${s}" style="font-size: 13px; padding: 8px;">📋 ${s.toUpperCase()}</button>`
             ).join('')}
           </div>
         </div>
@@ -69,14 +69,20 @@ export async function renderMcodes(container) {
       container.querySelectorAll('[data-copy]').forEach(btn => {
         btn.onclick = async () => {
           const targetSec = btn.dataset.copy;
+          const targetSecName = targetSec.toUpperCase();
+          
+          // Запрос подтверждения перед копированием
+          if (!confirm(`Скопировать «${currentItem.name}» в раздел ${targetSecName}?`)) return;
+
           // Проверка на дубликат
           const all = await getAll(STORES.MCODES);
           if (all.some(i => i.section === targetSec && i.name === currentItem.name)) {
-            if (!confirm(`В разделе ${targetSec.toUpperCase()} уже есть запись с таким названием. Скопировать?`)) return;
+            if (!confirm(`В разделе ${targetSecName} уже есть запись с таким названием. Всё равно скопировать?`)) return;
           }
+          
           const newItem = { ...currentItem, id: genId(), section: targetSec, createdAt: new Date().toISOString() };
           await put(STORES.MCODES, newItem);
-          alert(`Скопировано в ${targetSec.toUpperCase()}`);
+          alert(`Скопировано в ${targetSecName}`);
         };
       });
     } 
@@ -116,4 +122,4 @@ export async function renderMcodes(container) {
   }
 
   await render();
-                                                                                    }
+              }
