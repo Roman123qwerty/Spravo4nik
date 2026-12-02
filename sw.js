@@ -1,4 +1,4 @@
-const CACHE = 'spravochnik-v6';
+const CACHE = 'spravochnik-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -30,7 +30,6 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Простейший обработчик, как в рабочем приложении
 self.addEventListener('fetch', (e) => {
   e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
 });
